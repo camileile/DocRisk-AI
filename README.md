@@ -9,6 +9,22 @@ revisão humana na Bernhoeft e parecer publicado só depois de aprovado.
 
 > **Somente dados sintéticos.** Nenhum documento real ou dado pessoal entra no repositório.
 
+![Página inicial do DocRisk AI com acesso à plataforma de análise.](docs/interface.jpg)
+
+## Quando o lote exige revisão
+
+[Abrir a plataforma](https://doc-risk-ai.vercel.app)
+
+Exemplos sintéticos para um mesmo trabalhador e uma mesma competência. A [regra de conciliação](api/docrisk_core/rules/conciliacao.py) compara horas com horas.
+
+| Ponto | Holerite | Leitura |
+| --- | --- | --- |
+| 8 h | 8 h | Os campos comparados coincidem |
+| 8 h | 6 h | Diferença de 2 h a verificar, inclusive possíveis compensações |
+| 8 h | Apenas valor em reais | Dados insuficientes para comparar as quantidades |
+
+O [visualizador](web/app/document-viewer.css) permite consultar a evidência. Uma divergência orienta a revisão humana antes do [parecer](api/docrisk_core/rules/parecer.py).
+
 ## Estado atual (05/11/2026, branch `fix/auditoria-integracao-geral`)
 
 | Parte | Estado | Evidência |
